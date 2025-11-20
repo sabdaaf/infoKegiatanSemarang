@@ -1,38 +1,52 @@
 "use client"
 
 import React, { useState } from "react"
-import { Button } from "./ui/button"
 import TableAgenda, { AgendaRow } from "./TableAgenda"
 
-const DUMMY_TODAY: AgendaRow[] = [
-  { no: 1, kegiatan: "Rapat Koordinasi", tanggal: "20 Nov 2025", jam: "08:00", tempat: "Balai Kota" },
-  { no: 2, kegiatan: "Sosialisasi Program", tanggal: "20 Nov 2025", jam: "13:00", tempat: "Diskominfo" },
+const agendaHariIni: AgendaRow[] = [
+	{ no: 1, kegiatan: "Rapat Koordinasi", tanggal: "20 Nov 2025", jam: "08:00", tempat: "Balai Kota" },
+	{ no: 2, kegiatan: "Sosialisasi Program", tanggal: "20 Nov 2025", jam: "13:00", tempat: "Diskominfo" },
 ]
 
-const DUMMY_TOMORROW: AgendaRow[] = [
-  { no: 1, kegiatan: "Kunjungan Kerja", tanggal: "21 Nov 2025", jam: "09:00", tempat: "Kecamatan" },
-  { no: 2, kegiatan: "Workshop", tanggal: "21 Nov 2025", jam: "14:00", tempat: "Gedung Serbaguna" },
+const agendaBesok: AgendaRow[] = [
+	{ no: 1, kegiatan: "Kunjungan Lapangan", tanggal: "21 Nov 2025", jam: "09:00", tempat: "Kelurahan Tembalang" },
+	{ no: 2, kegiatan: "Rapat Proyek", tanggal: "21 Nov 2025", jam: "14:00", tempat: "Ruang Rapat A" },
 ]
 
 export default function AgendaTabs() {
-  const [tab, setTab] = useState<"today" | "tomorrow">("today")
+	const [tab, setTab] = useState<"hari-ini" | "besok">("hari-ini")
 
-  const daftarAgenda = tab === "today" ? DUMMY_TODAY : DUMMY_TOMORROW
+	const daftarAgenda = tab === "hari-ini" ? agendaHariIni : agendaBesok
 
-  return (
-    <section className="w-full">
-      <div className="flex flex-col items-center mb-6">
-        <h2 className="text-2xl sm:text-3xl font-extrabold uppercase">{tab === "today" ? "AGENDA HARI INI" : "AGENDA BESOK"}</h2>
-      </div>
+	return (
+		<section className="w-full">
+			<div className="flex flex-col items-center mb-6">
+				<div className="flex gap-3">
+					<button
+						onClick={() => setTab("hari-ini")}
+						aria-pressed={tab === "hari-ini"}
+						className={`px-4 py-2 rounded-md font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2 ${
+							tab === "hari-ini" ? "bg-[#8B0000] text-white" : "bg-gray-200 text-gray-700"
+						}`}
+					>
+						Agenda Hari Ini
+					</button>
 
-      <div className="flex gap-3 justify-center mb-6">
-        <Button size="sm" variant={tab === "today" ? "default" : "outline"} onClick={() => setTab("today")}>Agenda Hari Ini</Button>
-        <Button size="sm" variant={tab === "tomorrow" ? "default" : "outline"} onClick={() => setTab("tomorrow")}>Agenda Besok</Button>
-      </div>
+					<button
+						onClick={() => setTab("besok")}
+						aria-pressed={tab === "besok"}
+						className={`px-4 py-2 rounded-md font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2 ${
+							tab === "besok" ? "bg-[#8B0000] text-white" : "bg-gray-200 text-gray-700"
+						}`}
+					>
+						Agenda Besok
+					</button>
+				</div>
+			</div>
 
-      <div className="mx-auto max-w-5xl">
-        <TableAgenda daftarAgenda={daftarAgenda} />
-      </div>
-    </section>
-  )
+			<div className="mx-auto max-w-5xl">
+				<TableAgenda daftarAgenda={daftarAgenda} />
+			</div>
+		</section>
+	)
 }
